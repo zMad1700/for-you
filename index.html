@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Message to you — Before this 2026 ENDS</title>
+
+  <!-- Google Fonts: Pixel font for Screen 1, Script + Serif + Clean Sans for Screen 2 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Pixelify+Sans:wght@400;500;600&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- =========================================================
+       SCREEN 1: RETRO PASTEL PINK POPUP (First thing seen)
+       ========================================================= -->
+  <section id="landing-screen" class="landing-screen is-active" aria-label="Message prompt">
+    <div id="landing-particles" class="particles-layer" aria-hidden="true"></div>
+
+    <div class="retro-window-wrap">
+      <div class="retro-window" id="retro-window" role="dialog" aria-labelledby="popup-message">
+        <div class="retro-titlebar">
+          <div class="retro-title-left">
+            <svg class="pixel-heart-sm" viewBox="0 0 11 10" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M1 1h3v1h1v1h1V2h1V1h3v1h1v3h-1v1h-1v1H9v1H8v1H7v1H4V9H3V8H2V7H1V6H0V2h1V1z"
+              />
+            </svg>
+            <span id="popup-title">Message to you</span>
+          </div>
+          <button
+            type="button"
+            id="retro-close-btn"
+            class="retro-close-btn"
+            aria-label="Close"
+            title="Close"
+          >
+            <svg viewBox="0 0 9 9" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M1 1h1v1h1v1h1v1h1V3h1V2h1V1h1v1H7v1H6v1H5v1h1v1h1v1h1v1H7V7H6V6H5V5H4v1H3v1H2v1H1V7h1V6h1V5h1V4H3V3H2V2H1V1z"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <div class="retro-body">
+          <p id="popup-message" class="popup-message">Before this 2026 ENDS.</p>
+
+          <button type="button" id="open-letter-btn" class="retro-heart-btn" aria-label="Open message">
+            <svg class="pixel-heart-btn-icon" viewBox="0 0 13 11" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M2 0h3v1h1v1h1V1h1V0h3v1h1v1h1v3h-1v1h-1v1h-1v1H9v1H8v1H7v1H6v-1H5V9H4V8H3V7H2V6H1V5H0V2h1V1h1V0z"
+              />
+            </svg>
+          </button>
+
+          <p id="retro-toast" class="retro-toast" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SCREEN 2: CENTER MESSAGE + LEFT & RIGHT RED FOLDERS
+       ========================================================= -->
+  <section id="main-screen" class="main-screen" aria-hidden="true">
+    <div id="main-particles" class="particles-layer" aria-hidden="true"></div>
+
+    <header class="page-header">
+      <span id="header-date" class="date-pill">December 31, 2026</span>
+      <h1 id="header-title" class="script-title">Before This 2026 Ends...</h1>
+      <p id="header-hint" class="subtitle-hint">
+        Read my letter in the center, and click the red folders on both sides to open our memories.
+      </p>
+      <a href="#folders-jump" class="mobile-jump-link">Jump to Memory Folders ↓</a>
+    </header>
+
+    <div class="letter-stage" id="folders-jump">
+      <!-- LEFT SIDE RED FOLDERS -->
+      <aside id="left-folders" class="folders-col folders-col--left" aria-label="Left memory folders"></aside>
+
+      <!-- CENTER LONG SWEET MESSAGE -->
+      <main class="letter-col">
+        <article class="letter-card" aria-label="Sweet letter">
+          <div class="letter-wax-crest" aria-hidden="true">
+            <span class="wax-seal-circle">
+              <span class="wax-seal-inner">♥</span>
+            </span>
+          </div>
+
+          <p id="letter-salutation" class="letter-salutation"></p>
+          <div id="letter-body" class="letter-body"></div>
+
+          <footer class="letter-footer">
+            <p id="letter-closing" class="letter-closing"></p>
+            <p id="letter-signature" class="letter-signature"></p>
+            <div class="letter-end-mark" aria-hidden="true">✦ 2026 → 2027 ✦</div>
+          </footer>
+        </article>
+
+        <div class="replay-wrap">
+          <button type="button" id="finish-reading-btn" class="finish-btn">
+            Finish reading ♥
+          </button>
+          <button type="button" id="replay-intro-btn" class="replay-btn">
+            ↺ Replay intro
+          </button>
+        </div>
+      </main>
+
+      <!-- RIGHT SIDE RED FOLDERS -->
+      <aside id="right-folders" class="folders-col folders-col--right" aria-label="Right memory folders"></aside>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SCREEN 3: FULL-CIRCLE RETRO PINK CLOSING POPUP (Hello 2027)
+       ========================================================= -->
+  <section id="ending-screen" class="landing-screen ending-screen" aria-hidden="true" aria-label="2027 closing message">
+    <div id="ending-particles" class="particles-layer" aria-hidden="true"></div>
+
+    <div class="retro-window-wrap">
+      <div class="retro-window" id="ending-window" role="dialog" aria-labelledby="ending-message">
+        <div class="retro-titlebar">
+          <div class="retro-title-left">
+            <svg class="pixel-heart-sm" viewBox="0 0 11 10" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M1 1h3v1h1v1h1V2h1V1h3v1h1v3h-1v1h-1v1H9v1H8v1H7v1H4V9H3V8H2V7H1V6H0V2h1V1z"
+              />
+            </svg>
+            <span id="ending-title">Hello 2027</span>
+          </div>
+          <button
+            type="button"
+            id="ending-close-btn"
+            class="retro-close-btn"
+            aria-label="Back to letter"
+            title="Back to letter"
+          >
+            <svg viewBox="0 0 9 9" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M1 1h1v1h1v1h1v1h1V3h1V2h1V1h1v1H7v1H6v1H5v1h1v1h1v1h1v1H7V7H6V6H5V5H4v1H3v1H2v1H1V7h1V6h1V5h1V4H3V3H2V2H1V1z"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <div class="retro-body retro-body--ending">
+          <p id="ending-message" class="popup-message ending-message">I LOVE YOU BABY</p>
+          <p id="ending-submessage" class="ending-submessage"></p>
+
+          <button type="button" id="ending-confirm-btn" class="retro-heart-btn" aria-label="Celebrate with hearts">
+            <svg class="pixel-heart-btn-icon" viewBox="0 0 13 11" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M2 0h3v1h1v1h1V1h1V0h3v1h1v1h1v3h-1v1h-1v1h-1v1H9v1H8v1H7v1H6v-1H5V9H4V8H3V7H2V6H1V5H0V2h1V1h1V0z"
+              />
+            </svg>
+          </button>
+
+          <div class="ending-links">
+            <button type="button" id="ending-back-btn" class="ending-link-btn">
+              ← Back to letter &amp; folders
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FOLDER MODAL (Opens pictures when a red folder is clicked)
+       ========================================================= -->
+  <div
+    id="folder-modal"
+    class="folder-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-folder-title"
+    aria-hidden="true"
+  >
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span id="modal-folder-badge" class="modal-folder-badge">01</span>
+          <div>
+            <h2 id="modal-folder-title" class="modal-folder-title"></h2>
+            <p id="modal-folder-subtitle" class="modal-folder-subtitle"></p>
+          </div>
+        </div>
+        <button type="button" id="modal-close-btn" class="modal-close-btn" aria-label="Close folder">
+          ✕ <span>Close</span>
+        </button>
+      </div>
+
+      <p id="modal-folder-note" class="modal-folder-note"></p>
+
+      <div id="modal-photos-grid" class="modal-photos-grid"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       LIGHTBOX (Click any polaroid to zoom in)
+       ========================================================= -->
+  <div
+    id="photo-lightbox"
+    class="photo-lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Enlarged photo view"
+    aria-hidden="true"
+  >
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close photo">✕</button>
+    <button type="button" id="lightbox-prev" class="lightbox-nav lightbox-prev" aria-label="Previous photo">‹</button>
+
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="" />
+      <video id="lightbox-video" controls playsinline preload="metadata" hidden></video>
+      <figcaption class="lightbox-caption-wrap">
+        <span id="lightbox-caption" class="lightbox-caption"></span>
+        <span id="lightbox-date" class="lightbox-date"></span>
+      </figcaption>
+    </figure>
+
+    <button type="button" id="lightbox-next" class="lightbox-nav lightbox-next" aria-label="Next photo">›</button>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
