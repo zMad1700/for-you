@@ -122,12 +122,14 @@
   </section>
 
   <!-- =========================================================
-       SCREEN 3: FULL-CIRCLE RETRO PINK CLOSING POPUP (Hello 2027)
+       SCREEN 3: 3D BOUQUET OF TULIPS + RETRO PINK CLOSING POPUP
        ========================================================= -->
   <section id="ending-screen" class="landing-screen ending-screen" aria-hidden="true" aria-label="2027 closing message">
     <div id="ending-particles" class="particles-layer" aria-hidden="true"></div>
+    <canvas id="tulip-canvas" class="tulip-canvas" aria-hidden="true"></canvas>
+    <p id="ending-forming-hint" class="ending-forming-hint">🌷 Forming your bouquet of tulips...</p>
 
-    <div class="retro-window-wrap">
+    <div class="retro-window-wrap retro-window-wrap--ending">
       <div class="retro-window" id="ending-window" role="dialog" aria-labelledby="ending-message">
         <div class="retro-titlebar">
           <div class="retro-title-left">
@@ -171,6 +173,9 @@
           <div class="ending-links">
             <button type="button" id="ending-back-btn" class="ending-link-btn">
               ← Back to letter &amp; folders
+            </button>
+            <button type="button" id="ending-replay-btn" class="ending-link-btn">
+              ↺ Replay bouquet
             </button>
           </div>
         </div>
@@ -239,6 +244,8 @@
   </div>
 
   <script src="data.js"></script>
+  <script src="vendor/three.min.js"></script>
+  <script src="tulips3d.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

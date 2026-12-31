@@ -19,6 +19,10 @@
   const endingConfirmBtn = document.getElementById("ending-confirm-btn");
   const endingCloseBtn = document.getElementById("ending-close-btn");
   const endingBackBtn = document.getElementById("ending-back-btn");
+  const endingReplayBtn = document.getElementById("ending-replay-btn");
+  const tulipCanvas = document.getElementById("tulip-canvas");
+
+  let tulipScene = null;
 
   const popupTitle = document.getElementById("popup-title");
   const popupMessage = document.getElementById("popup-message");
@@ -326,9 +330,30 @@
 
   function resetEndingState() {
     if (!data.ending) return;
+    endingScreen.classList.remove("is-revealed");
     endingMessage.textContent = data.ending.message;
     endingSubmessage.textContent = data.ending.submessage || "";
     endingConfirmBtn.classList.remove("is-confirmed");
+  }
+
+  function startTulipEnding() {
+    endingScreen.classList.remove("is-revealed");
+    if (typeof window.TulipBouquet3D === "function" && tulipCanvas) {
+      if (tulipScene) {
+        tulipScene.dispose();
+        tulipScene = null;
+      }
+      tulipScene = window.TulipBouquet3D(tulipCanvas, {
+        onComplete: function () {
+          endingScreen.classList.add("is-revealed");
+          setTimeout(() => spawnHeartBurst(endingMessage), 250);
+        }
+      });
+    } else {
+      setTimeout(() => {
+        endingScreen.classList.add("is-revealed");
+      }, 600);
+    }
   }
 
   finishReadingBtn.addEventListener("click", () => {
@@ -341,11 +366,22 @@
     endingScreen.classList.add("is-active");
     endingScreen.setAttribute("aria-hidden", "false");
 
+    startTulipEnding();
+
     setTimeout(() => {
       if (endingScreen.classList.contains("is-active")) {
         mainScreen.classList.remove("is-mounted");
       }
     }, 650);
+  });
+
+  endingReplayBtn.addEventListener("click", () => {
+    endingScreen.classList.remove("is-revealed");
+    if (tulipScene) {
+      tulipScene.restart();
+    } else {
+      startTulipEnding();
+    }
   });
 
   endingConfirmBtn.addEventListener("click", () => {
@@ -360,6 +396,7 @@
 
   function returnToLetterFromEnding() {
     endingScreen.classList.add("is-exiting");
+    endingScreen.classList.remove("is-revealed");
     document.body.classList.remove("is-landing");
     document.body.classList.add("is-main");
 
@@ -369,6 +406,10 @@
     setTimeout(() => {
       endingScreen.classList.remove("is-active", "is-exiting");
       endingScreen.setAttribute("aria-hidden", "true");
+      if (tulipScene) {
+        tulipScene.dispose();
+        tulipScene = null;
+      }
       mainScreen.classList.add("is-active");
       window.scrollTo({ top: 0, behavior: "auto" });
       observeFolders();
