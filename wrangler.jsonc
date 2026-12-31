@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "before-2026-ends",
+  "name": "for-you",
   "compatibility_date": "2026-12-30",
   "assets": {
     "directory": ".",

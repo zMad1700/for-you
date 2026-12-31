@@ -797,14 +797,14 @@
         }
       });
 
-      // 7. Smoothly lift bouquet to rest cleanly above "I LOVE YOU BABY"
+      // 7. Smoothly lift bouquet to rest cleanly above "I love you so much SHIANE LIBREA"
       const liftT = easeInOutCubic((elapsed - 4.55) / 0.95);
       const isNarrow = camera.aspect < 0.85;
       const baseScale = 0.90;
-      const revealedScale = isNarrow ? 0.70 : 0.70;
+      const revealedScale = isNarrow ? 0.67 : 0.67;
       const targetScale = baseScale + (revealedScale - baseScale) * liftT;
-      const targetY = -0.15 + (isNarrow ? 1.05 : 1.08) * liftT;
-      const bob = Math.sin(elapsed * 1.4) * 0.045;
+      const targetY = -0.15 + (isNarrow ? 1.20 : 1.24) * liftT;
+      const bob = Math.sin(elapsed * 1.4) * 0.04;
 
       bouquetGroup.position.y = targetY + bob;
       bouquetGroup.scale.setScalar(targetScale);

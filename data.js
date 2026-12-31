@@ -16,9 +16,9 @@ window.FOR_YOU_DATA = {
   ending: {
     triggerLabel: "Finish reading ♥",
     windowTitle: "Hello 2027",
-    message: "I LOVE YOU BABY",
+    message: "I love you so much SHIANE LIBREA",
     submessage: "",
-    confirmedMessage: "I LOVE YOU BABY",
+    confirmedMessage: "I love you so much SHIANE LIBREA",
     confirmedSubmessage: "",
     backToLetterLabel: "← Back to letter & folders"
   },
